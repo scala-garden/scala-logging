@@ -232,4 +232,266 @@ trait LoggerTakingImplicitImpl[A] {
 
   def whenTraceEnabled(body: Unit)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.traceCode[A]
 
+  // Non-string messages retain the same enabled checks as String messages.
+
+  inline def error(inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.errorMessage(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )('a)
+    }
+
+  inline def error(inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.errorMessageCause(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def error(inline marker: Marker, inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.errorMessageMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )(
+        'a
+      )
+    }
+
+  inline def error(inline marker: Marker, inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.errorMessageCauseMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def warn(inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.warnMessage(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )('a)
+    }
+
+  inline def warn(inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.warnMessageCause(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def warn(inline marker: Marker, inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.warnMessageMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )('a)
+    }
+
+  inline def warn(inline marker: Marker, inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.warnMessageCauseMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def info(inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.infoMessage(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )('a)
+    }
+
+  inline def info(inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.infoMessageCause(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def info(inline marker: Marker, inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.infoMessageMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )('a)
+    }
+
+  inline def info(inline marker: Marker, inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.infoMessageCauseMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def debug(inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.debugMessage(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )('a)
+    }
+
+  inline def debug(inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.debugMessageCause(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def debug(inline marker: Marker, inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.debugMessageMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )(
+        'a
+      )
+    }
+
+  inline def debug(inline marker: Marker, inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.debugMessageCauseMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def trace(inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.traceMessage(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )('a)
+    }
+
+  inline def trace(inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.traceMessageCause(
+        'underlying,
+        'canLogEv,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  inline def trace(inline marker: Marker, inline message: Any)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.traceMessageMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }
+      )(
+        'a
+      )
+    }
+
+  inline def trace(inline marker: Marker, inline message: Any, inline cause: Throwable)(implicit inline a: A): Unit =
+    ${
+      LoggerTakingImplicitMacro.traceMessageCauseMarker(
+        'underlying,
+        'canLogEv,
+        'marker,
+        '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+        'cause
+      )('a)
+    }
+
+  def error(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.errorAnyMessage[A]
+
+  def error(message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.errorAnyMessageCause[A]
+
+  def error(marker: Marker, message: Any)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.errorAnyMessageMarker[A]
+
+  def error(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.errorAnyMessageCauseMarker[A]
+
+  def warn(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.warnAnyMessage[A]
+
+  def warn(message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.warnAnyMessageCause[A]
+
+  def warn(marker: Marker, message: Any)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.warnAnyMessageMarker[A]
+
+  def warn(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.warnAnyMessageCauseMarker[A]
+
+  def info(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.infoAnyMessage[A]
+
+  def info(message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.infoAnyMessageCause[A]
+
+  def info(marker: Marker, message: Any)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.infoAnyMessageMarker[A]
+
+  def info(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.infoAnyMessageCauseMarker[A]
+
+  def debug(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.debugAnyMessage[A]
+
+  def debug(message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.debugAnyMessageCause[A]
+
+  def debug(marker: Marker, message: Any)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.debugAnyMessageMarker[A]
+
+  def debug(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.debugAnyMessageCauseMarker[A]
+
+  def trace(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.traceAnyMessage[A]
+
+  def trace(message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.traceAnyMessageCause[A]
+
+  def trace(marker: Marker, message: Any)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.traceAnyMessageMarker[A]
+
+  def trace(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit = macro
+    Scala2LoggerTakingImplicitMacro.traceAnyMessageCauseMarker[A]
 }

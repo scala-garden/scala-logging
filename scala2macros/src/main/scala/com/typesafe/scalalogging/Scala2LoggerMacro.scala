@@ -331,4 +331,134 @@ private[scalalogging] object Scala2LoggerMacro {
       )
     }
   }
+
+  def errorAnyMessage(c: LoggerContext)(message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    errorMessage(c)(converted)
+  }
+
+  def errorAnyMessageCause(c: LoggerContext)(message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    errorMessageCause(c)(converted, cause)
+  }
+
+  def errorAnyMessageMarker(c: LoggerContext)(marker: c.Expr[Marker], message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    errorMessageMarker(c)(marker, converted)
+  }
+
+  def errorAnyMessageCauseMarker(
+      c: LoggerContext
+  )(marker: c.Expr[Marker], message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    errorMessageCauseMarker(c)(marker, converted, cause)
+  }
+
+  def warnAnyMessage(c: LoggerContext)(message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    warnMessage(c)(converted)
+  }
+
+  def warnAnyMessageCause(c: LoggerContext)(message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    warnMessageCause(c)(converted, cause)
+  }
+
+  def warnAnyMessageMarker(c: LoggerContext)(marker: c.Expr[Marker], message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    warnMessageMarker(c)(marker, converted)
+  }
+
+  def warnAnyMessageCauseMarker(
+      c: LoggerContext
+  )(marker: c.Expr[Marker], message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    warnMessageCauseMarker(c)(marker, converted, cause)
+  }
+
+  def infoAnyMessage(c: LoggerContext)(message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    infoMessage(c)(converted)
+  }
+
+  def infoAnyMessageCause(c: LoggerContext)(message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    infoMessageCause(c)(converted, cause)
+  }
+
+  def infoAnyMessageMarker(c: LoggerContext)(marker: c.Expr[Marker], message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    infoMessageMarker(c)(marker, converted)
+  }
+
+  def infoAnyMessageCauseMarker(
+      c: LoggerContext
+  )(marker: c.Expr[Marker], message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    infoMessageCauseMarker(c)(marker, converted, cause)
+  }
+
+  def debugAnyMessage(c: LoggerContext)(message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    debugMessage(c)(converted)
+  }
+
+  def debugAnyMessageCause(c: LoggerContext)(message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    debugMessageCause(c)(converted, cause)
+  }
+
+  def debugAnyMessageMarker(c: LoggerContext)(marker: c.Expr[Marker], message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    debugMessageMarker(c)(marker, converted)
+  }
+
+  def debugAnyMessageCauseMarker(
+      c: LoggerContext
+  )(marker: c.Expr[Marker], message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    debugMessageCauseMarker(c)(marker, converted, cause)
+  }
+
+  def traceAnyMessage(c: LoggerContext)(message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    traceMessage(c)(converted)
+  }
+
+  def traceAnyMessageCause(c: LoggerContext)(message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    traceMessageCause(c)(converted, cause)
+  }
+
+  def traceAnyMessageMarker(c: LoggerContext)(marker: c.Expr[Marker], message: c.Expr[Any]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    traceMessageMarker(c)(marker, converted)
+  }
+
+  def traceAnyMessageCauseMarker(
+      c: LoggerContext
+  )(marker: c.Expr[Marker], message: c.Expr[Any], cause: c.Expr[Throwable]): c.universe.Tree = {
+    import c.universe._
+    val converted = c.Expr[String](q"_root_.java.lang.String.valueOf($message.asInstanceOf[_root_.scala.AnyRef])")
+    traceMessageCauseMarker(c)(marker, converted, cause)
+  }
 }

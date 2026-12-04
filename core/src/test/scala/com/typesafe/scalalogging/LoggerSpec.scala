@@ -2,6 +2,9 @@ package com.typesafe.scalalogging
 
 import java.io._
 import org.slf4j.{Logger => Underlying}
+import org.scalatest.BeforeAndAfterAll
+import org.scalatest.concurrent.Eventually
+import org.scalatest.time.{Seconds, Span}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.mockito.MockitoSugar
@@ -14,7 +17,22 @@ trait Varargs {
   def forceVarargs[T](xs: T*): scala.Seq[T] = scala.Seq(xs: _*)
 }
 
-class LoggerSpec extends AnyWordSpec with Matchers with Varargs with MockitoSugar {
+class LoggerSpec
+    extends AnyWordSpec
+    with Matchers
+    with Varargs
+    with MockitoSugar
+    with BeforeAndAfterAll
+    with Eventually {
+
+  override protected def beforeAll(): Unit = {
+    super.beforeAll()
+    // Parallel suites can obtain a temporary, non-serializable logger while SLF4J initializes.
+    // Serialization tests require the backend to be ready before creating their loggers.
+    eventually(timeout(Span(10, Seconds))) {
+      org.slf4j.LoggerFactory.getILoggerFactory should not be a[org.slf4j.helpers.SubstituteLoggerFactory]
+    }
+  }
 
   // Error
 

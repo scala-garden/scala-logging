@@ -106,4 +106,61 @@ class LoggerTakingImplicitImpl[A] private[scalalogging] {
     macro Scala2LoggerTakingImplicitMacro.traceMessageArgsMarker[A]
 
   def whenTraceEnabled(body: Unit)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.traceCode[A]
+
+  // Non-string messages retain the same enabled checks as String messages.
+
+  def error(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.errorAnyMessage[A]
+
+  def error(message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.errorAnyMessageCause[A]
+
+  def error(marker: Marker, message: Any)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.errorAnyMessageMarker[A]
+
+  def error(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.errorAnyMessageCauseMarker[A]
+
+  def warn(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.warnAnyMessage[A]
+
+  def warn(message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.warnAnyMessageCause[A]
+
+  def warn(marker: Marker, message: Any)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.warnAnyMessageMarker[A]
+
+  def warn(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.warnAnyMessageCauseMarker[A]
+
+  def info(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.infoAnyMessage[A]
+
+  def info(message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.infoAnyMessageCause[A]
+
+  def info(marker: Marker, message: Any)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.infoAnyMessageMarker[A]
+
+  def info(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.infoAnyMessageCauseMarker[A]
+
+  def debug(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.debugAnyMessage[A]
+
+  def debug(message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.debugAnyMessageCause[A]
+
+  def debug(marker: Marker, message: Any)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.debugAnyMessageMarker[A]
+
+  def debug(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.debugAnyMessageCauseMarker[A]
+
+  def trace(message: Any)(implicit a: A): Unit = macro Scala2LoggerTakingImplicitMacro.traceAnyMessage[A]
+
+  def trace(message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.traceAnyMessageCause[A]
+
+  def trace(marker: Marker, message: Any)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.traceAnyMessageMarker[A]
+
+  def trace(marker: Marker, message: Any, cause: Throwable)(implicit a: A): Unit =
+    macro Scala2LoggerTakingImplicitMacro.traceAnyMessageCauseMarker[A]
 }

@@ -183,4 +183,150 @@ trait LoggerImpl {
 
   def whenTraceEnabled(body: Unit): Unit = macro Scala2LoggerMacro.traceCode
 
+  // Non-string messages retain the same enabled checks as String messages.
+
+  inline def error(inline message: Any): Unit = ${
+    LoggerMacro.errorMessage('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def error(inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.errorMessageCause('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }, 'cause)
+  }
+
+  inline def error(inline marker: Marker, inline message: Any): Unit = ${
+    LoggerMacro.errorMessageMarker('underlying, 'marker, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def error(inline marker: Marker, inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.errorMessageCauseMarker(
+      'underlying,
+      'marker,
+      '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+      'cause
+    )
+  }
+
+  inline def warn(inline message: Any): Unit = ${
+    LoggerMacro.warnMessage('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def warn(inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.warnMessageCause('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }, 'cause)
+  }
+
+  inline def warn(inline marker: Marker, inline message: Any): Unit = ${
+    LoggerMacro.warnMessageMarker('underlying, 'marker, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def warn(inline marker: Marker, inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.warnMessageCauseMarker(
+      'underlying,
+      'marker,
+      '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+      'cause
+    )
+  }
+
+  inline def info(inline message: Any): Unit = ${
+    LoggerMacro.infoMessage('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def info(inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.infoMessageCause('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }, 'cause)
+  }
+
+  inline def info(inline marker: Marker, inline message: Any): Unit = ${
+    LoggerMacro.infoMessageMarker('underlying, 'marker, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def info(inline marker: Marker, inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.infoMessageCauseMarker(
+      'underlying,
+      'marker,
+      '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+      'cause
+    )
+  }
+
+  inline def debug(inline message: Any): Unit = ${
+    LoggerMacro.debugMessage('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def debug(inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.debugMessageCause('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }, 'cause)
+  }
+
+  inline def debug(inline marker: Marker, inline message: Any): Unit = ${
+    LoggerMacro.debugMessageMarker('underlying, 'marker, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def debug(inline marker: Marker, inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.debugMessageCauseMarker(
+      'underlying,
+      'marker,
+      '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+      'cause
+    )
+  }
+
+  inline def trace(inline message: Any): Unit = ${
+    LoggerMacro.traceMessage('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def trace(inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.traceMessageCause('underlying, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) }, 'cause)
+  }
+
+  inline def trace(inline marker: Marker, inline message: Any): Unit = ${
+    LoggerMacro.traceMessageMarker('underlying, 'marker, '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) })
+  }
+
+  inline def trace(inline marker: Marker, inline message: Any, inline cause: Throwable): Unit = ${
+    LoggerMacro.traceMessageCauseMarker(
+      'underlying,
+      'marker,
+      '{ java.lang.String.valueOf(message.asInstanceOf[AnyRef]) },
+      'cause
+    )
+  }
+
+  def error(message: Any): Unit = macro Scala2LoggerMacro.errorAnyMessage
+
+  def error(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.errorAnyMessageCause
+
+  def error(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.errorAnyMessageMarker
+
+  def error(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.errorAnyMessageCauseMarker
+
+  def warn(message: Any): Unit = macro Scala2LoggerMacro.warnAnyMessage
+
+  def warn(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.warnAnyMessageCause
+
+  def warn(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.warnAnyMessageMarker
+
+  def warn(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.warnAnyMessageCauseMarker
+
+  def info(message: Any): Unit = macro Scala2LoggerMacro.infoAnyMessage
+
+  def info(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.infoAnyMessageCause
+
+  def info(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.infoAnyMessageMarker
+
+  def info(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.infoAnyMessageCauseMarker
+
+  def debug(message: Any): Unit = macro Scala2LoggerMacro.debugAnyMessage
+
+  def debug(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.debugAnyMessageCause
+
+  def debug(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.debugAnyMessageMarker
+
+  def debug(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.debugAnyMessageCauseMarker
+
+  def trace(message: Any): Unit = macro Scala2LoggerMacro.traceAnyMessage
+
+  def trace(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.traceAnyMessageCause
+
+  def trace(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.traceAnyMessageMarker
+
+  def trace(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.traceAnyMessageCauseMarker
 }

@@ -192,6 +192,23 @@ def serviceMethod(implicit correlationId: CorrelationId): Future[Result] = {
 }
 ```
 
+## Non-string messages
+
+Messages may also be numbers, objects, or other values:
+
+```scala
+logger.info(42)
+logger.debug(myObject)
+logger.error(myObject, cause)
+logger.warn(marker, myObject, cause)
+```
+
+These overloads evaluate the message and call `toString` only when the log level
+is enabled. A null value typed as `Any` is logged as `"null"`. Marker and exception
+overloads are supported, including with `LoggerTakingImplicit` and `CanLog`.
+Existing `String` overloads retain string interpolation and parameterized logging;
+format strings with arguments continue to require a `String` message.
+
 ## String Interpolation
 
 It is idiomatic to use Scala's string interpolation `logger.error(s"log $value")` instead of SLF4J string interpolation `logger.error("log {}", value)`.
