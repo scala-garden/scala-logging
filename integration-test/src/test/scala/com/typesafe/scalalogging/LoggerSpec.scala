@@ -17,7 +17,13 @@ trait Varargs {
   def forceVarargs[T](xs: T*): scala.Seq[T] = scala.Seq(xs: _*)
 }
 
-class LoggerSpec extends AnyWordSpec with Matchers with Varargs with MockitoSugar with BeforeAndAfterAll with Eventually {
+class LoggerSpec
+    extends AnyWordSpec
+    with Matchers
+    with Varargs
+    with MockitoSugar
+    with BeforeAndAfterAll
+    with Eventually {
 
   override protected def beforeAll(): Unit = {
     super.beforeAll()
