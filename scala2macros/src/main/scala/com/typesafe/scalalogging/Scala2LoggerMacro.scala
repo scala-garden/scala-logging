@@ -322,13 +322,19 @@ private[scalalogging] object Scala2LoggerMacro {
     }
   }
 
-  private def formatArgs(c: LoggerContext)(args: c.Expr[Any]*) = {
+  def formatArgs(c: LoggerContext)(args: c.Expr[Any]*) = {
     import c.universe._
     args.map { arg =>
-      c.Expr[AnyRef](
-        if (arg.tree.tpe <:< weakTypeOf[AnyRef]) q"$arg: _root_.scala.AnyRef"
-        else q"$arg.asInstanceOf[_root_.scala.AnyRef]"
-      )
+      arg.tree match {
+        case Typed(values, Ident(name)) if name.toString == "_*" =>
+          // Preserve the splice, boxing its elements rather than casting the whole repeated argument.
+          c.Expr[AnyRef](q"$values.map(value => value.asInstanceOf[_root_.scala.AnyRef]): _*")
+        case _ =>
+          c.Expr[AnyRef](
+            if (arg.tree.tpe <:< weakTypeOf[AnyRef]) q"$arg: _root_.scala.AnyRef"
+            else q"$arg.asInstanceOf[_root_.scala.AnyRef]"
+          )
+      }
     }
   }
 }

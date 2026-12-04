@@ -38,17 +38,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isErrorEnabled) {
-          $underlying.error($canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.error($canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isErrorEnabled) {
-          $underlying.error($canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.error($canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -89,17 +89,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isErrorEnabled($marker)) {
-          $underlying.error($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.error($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isErrorEnabled($marker)) {
-          $underlying.error($marker, $canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.error($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -147,17 +147,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isWarnEnabled) {
-          $underlying.warn($canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.warn($canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isWarnEnabled) {
-          $underlying.warn($canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.warn($canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -198,17 +198,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isWarnEnabled($marker)) {
-          $underlying.warn($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.warn($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isWarnEnabled($marker)) {
-          $underlying.warn($marker, $canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.warn($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -256,17 +256,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isInfoEnabled) {
-          $underlying.info($canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.info($canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isInfoEnabled) {
-          $underlying.info($canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.info($canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -307,17 +307,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isInfoEnabled($marker)) {
-          $underlying.info($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.info($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isInfoEnabled($marker)) {
-          $underlying.info($marker, $canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.info($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -365,17 +365,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isDebugEnabled) {
-          $underlying.debug($canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.debug($canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isDebugEnabled) {
-          $underlying.debug($canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.debug($canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -416,17 +416,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isDebugEnabled($marker)) {
-          $underlying.debug($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.debug($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isDebugEnabled($marker)) {
-          $underlying.debug($marker, $canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.debug($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -474,17 +474,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isTraceEnabled) {
-          $underlying.trace($canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.trace($canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isTraceEnabled) {
-          $underlying.trace($canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.trace($canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }
@@ -525,17 +525,17 @@ private[scalalogging] object LoggerTakingImplicitMacro {
       args: Expr[Seq[Any]]
   )(a: Expr[A])(using Quotes): Expr[Unit] = {
     val formatedArgs = LoggerMacro.formatArgs(args)
-    if (formatedArgs.lengthIs == 1)
+    if (formatedArgs.singleArgument.isDefined)
       '{
         if ($underlying.isTraceEnabled($marker)) {
-          $underlying.trace($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.head })
+          $underlying.trace($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.singleArgument.get })
           $canLogEv.afterLog($a)
         }
       }
     else
       '{
         if ($underlying.isTraceEnabled($marker)) {
-          $underlying.trace($marker, $canLogEv.logMessage($message, $a), ${ Expr.ofSeq(formatedArgs) }*)
+          $underlying.trace($marker, $canLogEv.logMessage($message, $a), ${ formatedArgs.arguments }*)
           $canLogEv.afterLog($a)
         }
       }

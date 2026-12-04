@@ -37,14 +37,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isErrorEnabled) {
-            $underlying.error($canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+            $underlying.error($canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
             $canLogEv.afterLog($a)
           }"""
     } else {
       q"""if ($underlying.isErrorEnabled) {
-            $underlying.error($canLogEv.logMessage($message, $a), ..$args)
+            $underlying.error($canLogEv.logMessage($message, $a), ..$anyRefArgs)
             $canLogEv.afterLog($a)
           }"""
     }
@@ -80,14 +81,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isErrorEnabled($marker)) {
-          $underlying.error($marker, $canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+          $underlying.error($marker, $canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
           $canLogEv.afterLog($a)
         }"""
     } else {
       q"""if ($underlying.isErrorEnabled($marker)) {
-          $underlying.error($marker, $canLogEv.logMessage($message, $a), ..$args)
+          $underlying.error($marker, $canLogEv.logMessage($message, $a), ..$anyRefArgs)
           $canLogEv.afterLog($a)
         }"""
     }
@@ -133,14 +135,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isWarnEnabled) {
-            $underlying.warn($canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+            $underlying.warn($canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
             $canLogEv.afterLog($a)
           }"""
     } else {
       q"""if ($underlying.isWarnEnabled) {
-            $underlying.warn($canLogEv.logMessage($message, $a), ..$args)
+            $underlying.warn($canLogEv.logMessage($message, $a), ..$anyRefArgs)
             $canLogEv.afterLog($a)
           }"""
     }
@@ -176,14 +179,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isWarnEnabled($marker)) {
-          $underlying.warn($marker, $canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+          $underlying.warn($marker, $canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
           $canLogEv.afterLog($a)
         }"""
     } else {
       q"""if ($underlying.isWarnEnabled($marker)) {
-          $underlying.warn($marker, $canLogEv.logMessage($message, $a), ..$args)
+          $underlying.warn($marker, $canLogEv.logMessage($message, $a), ..$anyRefArgs)
           $canLogEv.afterLog($a)
         }"""
     }
@@ -229,14 +233,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isInfoEnabled) {
-            $underlying.info($canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+            $underlying.info($canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
             $canLogEv.afterLog($a)
           }"""
     } else {
       q"""if ($underlying.isInfoEnabled) {
-            $underlying.info($canLogEv.logMessage($message, $a), ..$args)
+            $underlying.info($canLogEv.logMessage($message, $a), ..$anyRefArgs)
             $canLogEv.afterLog($a)
           }"""
     }
@@ -272,14 +277,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isInfoEnabled($marker)) {
-          $underlying.info($marker, $canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+          $underlying.info($marker, $canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
           $canLogEv.afterLog($a)
         }"""
     } else {
       q"""if ($underlying.isInfoEnabled($marker)) {
-          $underlying.info($marker, $canLogEv.logMessage($message, $a), ..$args)
+          $underlying.info($marker, $canLogEv.logMessage($message, $a), ..$anyRefArgs)
           $canLogEv.afterLog($a)
         }"""
     }
@@ -325,14 +331,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isDebugEnabled) {
-            $underlying.debug($canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+            $underlying.debug($canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
             $canLogEv.afterLog($a)
           }"""
     } else {
       q"""if ($underlying.isDebugEnabled) {
-            $underlying.debug($canLogEv.logMessage($message, $a), ..$args)
+            $underlying.debug($canLogEv.logMessage($message, $a), ..$anyRefArgs)
             $canLogEv.afterLog($a)
           }"""
     }
@@ -368,14 +375,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isDebugEnabled($marker)) {
-          $underlying.debug($marker, $canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+          $underlying.debug($marker, $canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
           $canLogEv.afterLog($a)
         }"""
     } else {
       q"""if ($underlying.isDebugEnabled($marker)) {
-          $underlying.debug($marker, $canLogEv.logMessage($message, $a), ..$args)
+          $underlying.debug($marker, $canLogEv.logMessage($message, $a), ..$anyRefArgs)
           $canLogEv.afterLog($a)
         }"""
     }
@@ -421,14 +429,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isTraceEnabled) {
-            $underlying.trace($canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+            $underlying.trace($canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
             $canLogEv.afterLog($a)
           }"""
     } else {
       q"""if ($underlying.isTraceEnabled) {
-            $underlying.trace($canLogEv.logMessage($message, $a), ..$args)
+            $underlying.trace($canLogEv.logMessage($message, $a), ..$anyRefArgs)
             $canLogEv.afterLog($a)
           }"""
     }
@@ -464,14 +473,15 @@ private[scalalogging] object Scala2LoggerTakingImplicitMacro {
     import c.universe._
     val underlying = q"${c.prefix}.underlying"
     val canLogEv = q"${c.prefix}.canLogEv"
+    val anyRefArgs = Scala2LoggerMacro.formatArgs(c)(args: _*)
     if (args.length == 2) {
       q"""if ($underlying.isTraceEnabled($marker)) {
-          $underlying.trace($marker, $canLogEv.logMessage($message, $a), List(${args(0)}, ${args(1)}): _*)
+          $underlying.trace($marker, $canLogEv.logMessage($message, $a), List(${anyRefArgs(0)}, ${anyRefArgs(1)}): _*)
           $canLogEv.afterLog($a)
         }"""
     } else {
       q"""if ($underlying.isTraceEnabled($marker)) {
-          $underlying.trace($marker, $canLogEv.logMessage($message, $a), ..$args)
+          $underlying.trace($marker, $canLogEv.logMessage($message, $a), ..$anyRefArgs)
           $canLogEv.afterLog($a)
         }"""
     }

@@ -20,10 +20,10 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isErrorEnabled) $underlying.error($message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isErrorEnabled) $underlying.error($message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{ if ($underlying.isErrorEnabled) $underlying.error($message, ${ anyRefArgs.singleArgument.get }) }
     else
-      '{ if ($underlying.isErrorEnabled) $underlying.error($message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isErrorEnabled) $underlying.error($message, ${ anyRefArgs.arguments }*) }
   }
 
   def errorMessageMarker(underlying: Expr[Underlying], marker: Expr[Marker], message: Expr[String])(using Quotes) = {
@@ -48,10 +48,13 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isErrorEnabled($marker)) $underlying.error($marker, $message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isErrorEnabled($marker)) $underlying.error($marker, $message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{
+        if ($underlying.isErrorEnabled($marker))
+          $underlying.error($marker, $message, ${ anyRefArgs.singleArgument.get })
+      }
     else
-      '{ if ($underlying.isErrorEnabled($marker)) $underlying.error($marker, $message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isErrorEnabled($marker)) $underlying.error($marker, $message, ${ anyRefArgs.arguments }*) }
   }
 
   def errorCode(underlying: Expr[Underlying], body: Expr[Unit])(using Quotes) =
@@ -71,10 +74,10 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isWarnEnabled) $underlying.warn($message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isWarnEnabled) $underlying.warn($message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{ if ($underlying.isWarnEnabled) $underlying.warn($message, ${ anyRefArgs.singleArgument.get }) }
     else
-      '{ if ($underlying.isWarnEnabled) $underlying.warn($message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isWarnEnabled) $underlying.warn($message, ${ anyRefArgs.arguments }*) }
   }
 
   def warnMessageMarker(underlying: Expr[Underlying], marker: Expr[Marker], message: Expr[String])(using Quotes) = {
@@ -99,10 +102,12 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isWarnEnabled($marker)) $underlying.warn($marker, $message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isWarnEnabled($marker)) $underlying.warn($marker, $message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{
+        if ($underlying.isWarnEnabled($marker)) $underlying.warn($marker, $message, ${ anyRefArgs.singleArgument.get })
+      }
     else
-      '{ if ($underlying.isWarnEnabled($marker)) $underlying.warn($marker, $message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isWarnEnabled($marker)) $underlying.warn($marker, $message, ${ anyRefArgs.arguments }*) }
   }
 
   def warnCode(underlying: Expr[Underlying], body: Expr[Unit])(using Quotes) =
@@ -122,10 +127,10 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isInfoEnabled) $underlying.info($message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isInfoEnabled) $underlying.info($message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{ if ($underlying.isInfoEnabled) $underlying.info($message, ${ anyRefArgs.singleArgument.get }) }
     else
-      '{ if ($underlying.isInfoEnabled) $underlying.info($message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isInfoEnabled) $underlying.info($message, ${ anyRefArgs.arguments }*) }
   }
 
   def infoMessageMarker(underlying: Expr[Underlying], marker: Expr[Marker], message: Expr[String])(using Quotes) = {
@@ -150,10 +155,12 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isInfoEnabled($marker)) $underlying.info($marker, $message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isInfoEnabled($marker)) $underlying.info($marker, $message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{
+        if ($underlying.isInfoEnabled($marker)) $underlying.info($marker, $message, ${ anyRefArgs.singleArgument.get })
+      }
     else
-      '{ if ($underlying.isInfoEnabled($marker)) $underlying.info($marker, $message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isInfoEnabled($marker)) $underlying.info($marker, $message, ${ anyRefArgs.arguments }*) }
   }
 
   def infoCode(underlying: Expr[Underlying], body: Expr[Unit])(using Quotes) =
@@ -173,10 +180,10 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isDebugEnabled) $underlying.debug($message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isDebugEnabled) $underlying.debug($message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{ if ($underlying.isDebugEnabled) $underlying.debug($message, ${ anyRefArgs.singleArgument.get }) }
     else
-      '{ if ($underlying.isDebugEnabled) $underlying.debug($message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isDebugEnabled) $underlying.debug($message, ${ anyRefArgs.arguments }*) }
   }
 
   def debugMessageMarker(underlying: Expr[Underlying], marker: Expr[Marker], message: Expr[String])(using Quotes) = {
@@ -201,10 +208,13 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isDebugEnabled($marker)) $underlying.debug($marker, $message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isDebugEnabled($marker)) $underlying.debug($marker, $message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{
+        if ($underlying.isDebugEnabled($marker))
+          $underlying.debug($marker, $message, ${ anyRefArgs.singleArgument.get })
+      }
     else
-      '{ if ($underlying.isDebugEnabled($marker)) $underlying.debug($marker, $message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isDebugEnabled($marker)) $underlying.debug($marker, $message, ${ anyRefArgs.arguments }*) }
   }
 
   def debugCode(underlying: Expr[Underlying], body: Expr[Unit])(using Quotes) =
@@ -224,10 +234,10 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isTraceEnabled) $underlying.trace($message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isTraceEnabled) $underlying.trace($message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{ if ($underlying.isTraceEnabled) $underlying.trace($message, ${ anyRefArgs.singleArgument.get }) }
     else
-      '{ if ($underlying.isTraceEnabled) $underlying.trace($message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isTraceEnabled) $underlying.trace($message, ${ anyRefArgs.arguments }*) }
   }
 
   def traceMessageMarker(underlying: Expr[Underlying], marker: Expr[Marker], message: Expr[String])(using Quotes) = {
@@ -252,10 +262,13 @@ private[scalalogging] object LoggerMacro {
     val anyRefArgs = formatArgs(args)
     if (anyRefArgs.isEmpty)
       '{ if ($underlying.isTraceEnabled($marker)) $underlying.trace($marker, $message) }
-    else if (anyRefArgs.lengthIs == 1)
-      '{ if ($underlying.isTraceEnabled($marker)) $underlying.trace($marker, $message, ${ anyRefArgs.head }) }
+    else if (anyRefArgs.singleArgument.isDefined)
+      '{
+        if ($underlying.isTraceEnabled($marker))
+          $underlying.trace($marker, $message, ${ anyRefArgs.singleArgument.get })
+      }
     else
-      '{ if ($underlying.isTraceEnabled($marker)) $underlying.trace($marker, $message, ${ Expr.ofSeq(anyRefArgs) }*) }
+      '{ if ($underlying.isTraceEnabled($marker)) $underlying.trace($marker, $message, ${ anyRefArgs.arguments }*) }
   }
 
   def traceCode(underlying: Expr[Underlying], body: Expr[Unit])(using Quotes) =
@@ -295,22 +308,18 @@ private[scalalogging] object LoggerMacro {
       case _ => (message, Seq.empty)
     }
   }
-  def formatArgs(args: Expr[Seq[Any]])(using q: Quotes): Seq[Expr[AnyRef]] = {
-    import quotes.reflect.*
-    import util.*
+  final case class FormattedArgs(
+      arguments: Expr[Seq[AnyRef]],
+      singleArgument: Option[Expr[AnyRef]],
+      isEmpty: Boolean
+  )
 
-    args.asTerm match {
-      case p @ Inlined(_, _, Typed(Repeated(v, _), _)) =>
-        v.map {
-          case t if t.tpe <:< TypeRepr.of[AnyRef] => t.asExprOf[AnyRef]
-          case t                                  => '{ ${ t.asExpr }.asInstanceOf[AnyRef] }
-        }
-      case Repeated(v, _) =>
-        v.map {
-          case t if t.tpe <:< TypeRepr.of[AnyRef] => t.asExprOf[AnyRef]
-          case t                                  => '{ ${ t.asExpr }.asInstanceOf[AnyRef] }
-        }
-      case _ => Seq.empty
-    }
+  def formatArgs(args: Expr[Seq[Any]])(using Quotes): FormattedArgs = args match {
+    case Varargs(values) =>
+      val refs = values.map(value => '{ $value.asInstanceOf[AnyRef] })
+      FormattedArgs(Expr.ofSeq(refs), if (refs.size == 1) refs.headOption else None, refs.isEmpty)
+    case _ =>
+      // Keep runtime sequences intact; their elements and size need not be known to the compiler.
+      FormattedArgs('{ $args.map(_.asInstanceOf[AnyRef]) }, None, false)
   }
 }
