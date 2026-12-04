@@ -82,4 +82,46 @@ class LoggerImpl {
   def trace(marker: Marker, message: String, args: Any*): Unit = macro Scala2LoggerMacro.traceMessageArgsMarker
 
   def whenTraceEnabled(body: Unit): Unit = macro Scala2LoggerMacro.traceCode
+
+  // Non-string messages retain the same enabled checks as String messages.
+
+  def error(message: Any): Unit = macro Scala2LoggerMacro.errorAnyMessage
+
+  def error(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.errorAnyMessageCause
+
+  def error(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.errorAnyMessageMarker
+
+  def error(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.errorAnyMessageCauseMarker
+
+  def warn(message: Any): Unit = macro Scala2LoggerMacro.warnAnyMessage
+
+  def warn(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.warnAnyMessageCause
+
+  def warn(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.warnAnyMessageMarker
+
+  def warn(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.warnAnyMessageCauseMarker
+
+  def info(message: Any): Unit = macro Scala2LoggerMacro.infoAnyMessage
+
+  def info(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.infoAnyMessageCause
+
+  def info(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.infoAnyMessageMarker
+
+  def info(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.infoAnyMessageCauseMarker
+
+  def debug(message: Any): Unit = macro Scala2LoggerMacro.debugAnyMessage
+
+  def debug(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.debugAnyMessageCause
+
+  def debug(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.debugAnyMessageMarker
+
+  def debug(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.debugAnyMessageCauseMarker
+
+  def trace(message: Any): Unit = macro Scala2LoggerMacro.traceAnyMessage
+
+  def trace(message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.traceAnyMessageCause
+
+  def trace(marker: Marker, message: Any): Unit = macro Scala2LoggerMacro.traceAnyMessageMarker
+
+  def trace(marker: Marker, message: Any, cause: Throwable): Unit = macro Scala2LoggerMacro.traceAnyMessageCauseMarker
 }
