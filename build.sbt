@@ -24,11 +24,11 @@ lazy val root = (project in file("."))
 lazy val publishSettings = Seq(
   versionScheme := Some("early-semver"),
   licenses := Seq("Apache 2.0 License" -> uri("http://www.apache.org/licenses/LICENSE-2.0.html")),
-  homepage := Some(uri("https://github.com/lightbend/scala-logging")),
+  homepage := Some(uri("https://github.com/scala-garden/scala-logging")),
   Test / publishArtifact := false,
   pomIncludeRepository := (_ => false),
   scmInfo := Some(
-    ScmInfo(uri("https://github.com/lightbend/scala-logging"), "scm:git:git@github.com:lightbend/scala-logging.git")
+    ScmInfo(uri("https://github.com/scala-garden/scala-logging"), "scm:git:git@github.com:scala-garden/scala-logging.git")
   ),
   developers := List(
     Developer(
